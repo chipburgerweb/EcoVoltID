@@ -1,0 +1,6 @@
+{
+  "name": "EcoVolt.id — Kampanye Hemat Energi & Teknologi Hijau",
+  "description": "EcoVolt Green Tech — Kampanye hemat energi rumah tangga, gaya hidup minim sampah, katalog perangkat pintar, kalkulator simulasi hemat listrik, dan asisten AI EcoTech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

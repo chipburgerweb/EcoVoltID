@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input {
+    outline-color: #059669;
+  }
+}
+
+/* Custom Range Slider for EcoVolt Savings Calculator */
+input[type="range"].ecovolt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].ecovolt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(6, 78, 59, 0.35);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+input[type="range"].ecovolt-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #fbbf24;
+}
+
+input[type="range"].ecovolt-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.45), 0 4px 14px rgba(6, 78, 59, 0.35);
+}
+
+input[type="range"].ecovolt-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(6, 78, 59, 0.35);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+input[type="range"].ecovolt-slider::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  background: #fbbf24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
