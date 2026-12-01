@@ -49,6 +49,20 @@ function extractWebhookReply(data: unknown): string | null {
   return null;
 }
 
+function renderFormattedMessage(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={index} className="font-semibold text-slate-950">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={index}>{part}</span>;
+  });
+}
+
 export function FloatingChatWidget({
   isOpen,
   onToggle,
@@ -209,7 +223,7 @@ export function FloatingChatWidget({
                           : 'rounded-bl-sm border border-slate-200/80 bg-white text-slate-800'
                     }`}
                   >
-                    {msg.text}
+                    {isUser ? msg.text : renderFormattedMessage(msg.text)}
                   </div>
 
                   {msg.isError && msg.retryPayload && (
